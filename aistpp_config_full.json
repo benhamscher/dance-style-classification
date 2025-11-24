@@ -1,0 +1,71 @@
+{
+  "dataset_root": "~/datasets/aist_plusplus_final",
+  "fold_roots": {
+    "mixed": "~/datasets/aist_plusplus_final/5fold_mixed",
+    "beginner": "~/datasets/aist_plusplus_final/5fold_beginner",
+    "advanced": "~/datasets/aist_plusplus_final/5fold_advanced"
+  },
+  "n_folds": 5,
+  "modalities": ["2d", "3d"],
+  "segment_counts": [1, 5, 10, 15],
+  "feature_variants": ["segmented", "concat"],
+  "results_dir": "./results",
+  "train_test_combinations": [
+    {"train": "mixed", "test": "mixed"},
+    {"train": "mixed", "test": "beginner"},
+    {"train": "mixed", "test": "advanced"},
+    {"train": "beginner", "test": "mixed"},
+    {"train": "beginner", "test": "beginner"},
+    {"train": "beginner", "test": "advanced"},
+    {"train": "advanced", "test": "mixed"},
+    {"train": "advanced", "test": "beginner"},
+    {"train": "advanced", "test": "advanced"}
+  ],
+  "feature_configs_3d": [
+    ["all_with_fft", null, null, null],
+    ["all_no_fft", null, null, ["_fft"]]
+  ],
+  "feature_configs_2d": [
+    ["all_with_fft", null, ["phi"], null],
+    ["all_no_fft", null, ["phi"], ["_fft"]]
+  ],
+  "models": {
+    "RandomForest": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "random_state": 42,
+        "n_jobs": -1,
+        "class_weight": "balanced"
+      }
+    },
+    "LogisticRegression": {
+      "params": {
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "multi_class": "auto",
+        "random_state": 42,
+        "C": 0.1
+      }
+    },
+    "XGBoost": {
+      "params": {
+        "objective": "multi:softprob",
+        "learning_rate": 0.3,
+        "max_depth": 6,
+        "random_state": 42,
+        "n_jobs": -1,
+        "eval_metric": "mlogloss"
+      }
+    },
+    "MLP": {
+      "params": {
+        "hidden_layer_sizes": [500],
+        "activation": "relu",
+        "solver": "adam",
+        "max_iter": 300,
+        "random_state": 42
+      }
+    }
+  }
+}
